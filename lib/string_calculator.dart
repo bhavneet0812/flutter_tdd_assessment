@@ -15,10 +15,23 @@ class StringCalculator {
       return 0;
     }
 
-    // Replace newlines with commas to normalize separator
-    String normalized = numbers.replaceAll('\n', ',');
+    String delimiter = ',';
+    String numPart = numbers;
+
+    // Check for custom delimiter format: "//[delimiter]\n[numbers]"
+    if (numbers.startsWith('//')) {
+      // Extract delimiter and numbers part
+      int delimiterEnd = numbers.indexOf('\n');
+      if (delimiterEnd != -1) {
+        delimiter = numbers.substring(2, delimiterEnd);
+        numPart = numbers.substring(delimiterEnd + 1);
+      }
+    }
+
+    // Normalize: replace newlines with delimiter
+    String normalized = numPart.replaceAll('\n', delimiter);
     
-    List<String> parts = normalized.split(',');
+    List<String> parts = normalized.split(delimiter);
     int sum = 0;
     for (String part in parts) {
       sum += int.parse(part);

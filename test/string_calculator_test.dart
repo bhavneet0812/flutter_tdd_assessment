@@ -24,5 +24,15 @@ void main() {
         expect(calculator.add('5'), equals(5));
       });
     });
+
+    group('Test Case 3: Two Numbers', () {
+      test('should return 6 for "1,5"', () {
+        expect(calculator.add('1,5'), equals(6));
+      });
+
+      test('should return 3 for "1,2"', () {
+        expect(calculator.add('1,2'), equals(3));
+      });
+    });
   });
 }

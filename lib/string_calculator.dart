@@ -8,6 +8,14 @@ class NegativeNumberException implements Exception {
   String toString() => message;
 }
 
+/// Holder for delimiter and numbers part
+class _DelimiterAndNumbers {
+  final String delimiter;
+  final String numbersPart;
+  
+  _DelimiterAndNumbers(this.delimiter, this.numbersPart);
+}
+
 /// String Calculator implementation using TDD
 class StringCalculator {
   /// Adds numbers from a string
@@ -25,28 +33,39 @@ class StringCalculator {
       return 0;
     }
 
-    String delimiter = ',';
-    String numPart = numbers;
+    final parsed = _parseDelimiterAndNumbers(numbers);
+    final normalizedNumbers = _normalizeNumbers(parsed.numbersPart, parsed.delimiter);
+    final parts = normalizedNumbers.split(parsed.delimiter);
+    
+    return _sumNumbers(parts);
+  }
 
-    // Check for custom delimiter format: "//[delimiter]\n[numbers]"
+  /// Parses the delimiter and numbers part from the input string
+  _DelimiterAndNumbers _parseDelimiterAndNumbers(String numbers) {
     if (numbers.startsWith('//')) {
-      // Extract delimiter and numbers part
-      int delimiterEnd = numbers.indexOf('\n');
+      final delimiterEnd = numbers.indexOf('\n');
       if (delimiterEnd != -1) {
-        delimiter = numbers.substring(2, delimiterEnd);
-        numPart = numbers.substring(delimiterEnd + 1);
+        final delimiter = numbers.substring(2, delimiterEnd);
+        final numPart = numbers.substring(delimiterEnd + 1);
+        return _DelimiterAndNumbers(delimiter, numPart);
       }
     }
+    return _DelimiterAndNumbers(',', numbers);
+  }
 
-    // Normalize: replace newlines with delimiter
-    String normalized = numPart.replaceAll('\n', delimiter);
-    
-    List<String> parts = normalized.split(delimiter);
-    List<int> negativeNumbers = [];
+  /// Normalizes the numbers string by replacing newlines with the delimiter
+  String _normalizeNumbers(String numbers, String delimiter) {
+    return numbers.replaceAll('\n', delimiter);
+  }
+
+  /// Sums the numbers and checks for negatives
+  /// Throws [NegativeNumberException] if any negative number is found
+  int _sumNumbers(List<String> parts) {
+    final List<int> negativeNumbers = [];
     int sum = 0;
     
-    for (String part in parts) {
-      int num = int.parse(part);
+    for (final part in parts) {
+      final num = int.parse(part);
       if (num < 0) {
         negativeNumbers.add(num);
       } else {
@@ -54,12 +73,15 @@ class StringCalculator {
       }
     }
     
-    // Check for negative numbers and throw exception
+    _checkForNegativeNumbers(negativeNumbers);
+    return sum;
+  }
+
+  /// Checks if there are negative numbers and throws exception if found
+  void _checkForNegativeNumbers(List<int> negativeNumbers) {
     if (negativeNumbers.isNotEmpty) {
-      String negList = negativeNumbers.join(',');
+      final negList = negativeNumbers.join(',');
       throw NegativeNumberException('negative numbers not allowed $negList');
     }
-    
-    return sum;
   }
 }

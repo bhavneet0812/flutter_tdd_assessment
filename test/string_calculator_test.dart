@@ -48,5 +48,19 @@ void main() {
         expect(calculator.add('2,4,6,8,10'), equals(30));
       });
     });
+
+    group('Test Case 5: Newline Separator Support', () {
+      test('should handle newline between numbers "1\\n2"', () {
+        expect(calculator.add('1\n2'), equals(3));
+      });
+
+      test('should handle mixed newlines and commas "1\\n2,3"', () {
+        expect(calculator.add('1\n2,3'), equals(6));
+      });
+
+      test('should handle multiple newlines "1\\n2\\n3"', () {
+        expect(calculator.add('1\n2\n3'), equals(6));
+      });
+    });
   });
 }

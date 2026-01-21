@@ -15,7 +15,10 @@ class StringCalculator {
       return 0;
     }
 
-    List<String> parts = numbers.split(',');
+    // Replace newlines with commas to normalize separator
+    String normalized = numbers.replaceAll('\n', ',');
+    
+    List<String> parts = normalized.split(',');
     int sum = 0;
     for (String part in parts) {
       sum += int.parse(part);

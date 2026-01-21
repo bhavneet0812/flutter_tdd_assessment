@@ -1,3 +1,13 @@
+/// Exception thrown when negative numbers are provided
+class NegativeNumberException implements Exception {
+  final String message;
+  
+  NegativeNumberException(this.message);
+  
+  @override
+  String toString() => message;
+}
+
 /// String Calculator implementation using TDD
 class StringCalculator {
   /// Adds numbers from a string
@@ -32,10 +42,24 @@ class StringCalculator {
     String normalized = numPart.replaceAll('\n', delimiter);
     
     List<String> parts = normalized.split(delimiter);
+    List<int> negativeNumbers = [];
     int sum = 0;
+    
     for (String part in parts) {
-      sum += int.parse(part);
+      int num = int.parse(part);
+      if (num < 0) {
+        negativeNumbers.add(num);
+      } else {
+        sum += num;
+      }
     }
+    
+    // Check for negative numbers and throw exception
+    if (negativeNumbers.isNotEmpty) {
+      String negList = negativeNumbers.join(',');
+      throw NegativeNumberException('negative numbers not allowed $negList');
+    }
+    
     return sum;
   }
 }

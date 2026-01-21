@@ -80,5 +80,51 @@ void main() {
         expect(calculator.add('//***\n1***2***3'), equals(6));
       });
     });
+
+    group('Test Case 7: Negative Numbers Exception', () {
+      test('should throw exception for single negative number', () {
+        expect(
+          () => calculator.add('-1'),
+          throwsA(isA<Exception>().having(
+            (e) => e.toString(),
+            'message',
+            contains('negative numbers not allowed -1'),
+          )),
+        );
+      });
+
+      test('should throw exception for negative in list', () {
+        expect(
+          () => calculator.add('1,-2,3'),
+          throwsA(isA<Exception>().having(
+            (e) => e.toString(),
+            'message',
+            contains('negative numbers not allowed -2'),
+          )),
+        );
+      });
+
+      test('should show all negative numbers in exception', () {
+        expect(
+          () => calculator.add('1,-2,3,-4'),
+          throwsA(isA<Exception>().having(
+            (e) => e.toString(),
+            'message',
+            contains('negative numbers not allowed -2,-4'),
+          )),
+        );
+      });
+
+      test('should handle multiple negative with custom delimiter', () {
+        expect(
+          () => calculator.add('//;\n1;-2;3;-4'),
+          throwsA(isA<Exception>().having(
+            (e) => e.toString(),
+            'message',
+            contains('negative numbers not allowed -2,-4'),
+          )),
+        );
+      });
+    });
   });
 }

@@ -1,9 +1,9 @@
 /// Exception thrown when negative numbers are provided
 class NegativeNumberException implements Exception {
   final String message;
-  
+
   NegativeNumberException(this.message);
-  
+
   @override
   String toString() => message;
 }
@@ -12,17 +12,17 @@ class NegativeNumberException implements Exception {
 class _DelimiterAndNumbers {
   final String delimiter;
   final String numbersPart;
-  
+
   _DelimiterAndNumbers(this.delimiter, this.numbersPart);
 }
 
 /// String Calculator implementation using TDD
 class StringCalculator {
   /// Adds numbers from a string
-  /// 
+  ///
   /// Input: a string of comma-separated numbers
   /// Output: an integer, sum of the numbers
-  /// 
+  ///
   /// Rules:
   /// - Empty string returns 0
   /// - Supports comma and newline separators
@@ -34,9 +34,10 @@ class StringCalculator {
     }
 
     final parsed = _parseDelimiterAndNumbers(numbers);
-    final normalizedNumbers = _normalizeNumbers(parsed.numbersPart, parsed.delimiter);
+    final normalizedNumbers =
+        _normalizeNumbers(parsed.numbersPart, parsed.delimiter);
     final parts = normalizedNumbers.split(parsed.delimiter);
-    
+
     return _sumNumbers(parts);
   }
 
@@ -63,7 +64,7 @@ class StringCalculator {
   int _sumNumbers(List<String> parts) {
     final List<int> negativeNumbers = [];
     int sum = 0;
-    
+
     for (final part in parts) {
       final num = int.parse(part);
       if (num < 0) {
@@ -72,7 +73,7 @@ class StringCalculator {
         sum += num;
       }
     }
-    
+
     _checkForNegativeNumbers(negativeNumbers);
     return sum;
   }

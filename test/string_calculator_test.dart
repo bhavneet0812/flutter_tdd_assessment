@@ -76,7 +76,8 @@ void main() {
         expect(calculator.add('//*\n1*2*3'), equals(6));
       });
 
-      test('should support custom multi-char delimiter "//***\\n1***2***3"', () {
+      test('should support custom multi-char delimiter "//***\\n1***2***3"',
+          () {
         expect(calculator.add('//***\n1***2***3'), equals(6));
       });
     });

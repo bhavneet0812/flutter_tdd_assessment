@@ -14,5 +14,15 @@ void main() {
         expect(calculator.add(''), equals(0));
       });
     });
+
+    group('Test Case 2: Single Number', () {
+      test('should return 1 for string "1"', () {
+        expect(calculator.add('1'), equals(1));
+      });
+
+      test('should return 5 for string "5"', () {
+        expect(calculator.add('5'), equals(5));
+      });
+    });
   });
 }

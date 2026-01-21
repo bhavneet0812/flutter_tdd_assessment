@@ -34,5 +34,19 @@ void main() {
         expect(calculator.add('1,2'), equals(3));
       });
     });
+
+    group('Test Case 4: Any Amount of Numbers', () {
+      test('should return 10 for "1,2,3,4"', () {
+        expect(calculator.add('1,2,3,4'), equals(10));
+      });
+
+      test('should return 15 for "1,2,3,4,5"', () {
+        expect(calculator.add('1,2,3,4,5'), equals(15));
+      });
+
+      test('should sum multiple numbers', () {
+        expect(calculator.add('2,4,6,8,10'), equals(30));
+      });
+    });
   });
 }
